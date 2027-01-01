@@ -2,3 +2,6 @@
 *.bat text eol=crlf
 *.parquet binary
 *.png binary
+
+# The machine learning engine is Python; keep the web frontend out of the language stats
+frontend/** linguist-vendored=true
