@@ -1,0 +1,6042 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "scikit_learn": "1.10.0"
+ },
+ "dataset": {
+  "rows": 150000,
+  "companies": 1503,
+  "start": "2018-01-01",
+  "end": "2026-10-31"
+ },
+ "targets": {
+  "target_monetary_relief": {
+   "label": "Customer gets money back",
+   "question": "Will the bank pay this customer?",
+   "columns": [
+    {
+     "suspect": true,
+     "name": "company_response",
+     "kind": "category",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Answer in the inputs",
+     "fix": "Remove it, or prove that it is recorded before the outcome.",
+     "score": 1.0,
+     "strength": 1.0,
+     "missing_pct": 0.0,
+     "unique": 4,
+     "statistics_only": "leak",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Written when the company closes the complaint. It contains the outcome."
+      },
+      {
+       "check": "single_power",
+       "status": "fail",
+       "value": 1.0,
+       "message": "AUC 1.000 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "fail",
+       "value": 1.0,
+       "message": "100% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Closed with explanation",
+       "rows": 119247,
+       "mean": 0.0
+      },
+      {
+       "value": "Closed with monetary relief",
+       "rows": 17667,
+       "mean": 1.0
+      },
+      {
+       "value": "Closed with non-monetary relief",
+       "rows": 12825,
+       "mean": 0.0
+      },
+      {
+       "value": "Untimely response",
+       "rows": 261,
+       "mean": 0.0
+      }
+     ],
+     "stage": "reply"
+    },
+    {
+     "suspect": true,
+     "name": "company_target_rate_alltime",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Computed with the future",
+     "fix": "Recompute it for each row from earlier rows only.",
+     "score": 0.7641,
+     "strength": 0.5282,
+     "missing_pct": 0.0,
+     "unique": 174,
+     "statistics_only": "leak",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Average outcome per company over every row, including this row and later ones."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.7641,
+       "message": "AUC 0.764 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0021,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "fail",
+       "value": 1.0,
+       "message": "Never changes inside a group and matches the full-table average outcome (1.00)."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 0.000844",
+       "rows": 26926,
+       "mean": 0.0003
+      },
+      {
+       "value": "0.000844 to 0.0699",
+       "rows": 23154,
+       "mean": 0.0224
+      },
+      {
+       "value": "0.0699 to 0.116",
+       "rows": 31599,
+       "mean": 0.1014
+      },
+      {
+       "value": "0.116 to 0.134",
+       "rows": 18336,
+       "mean": 0.1253
+      },
+      {
+       "value": "0.134 to 0.236",
+       "rows": 33256,
+       "mean": 0.1974
+      },
+      {
+       "value": "0.236 to 1",
+       "rows": 16729,
+       "mean": 0.3035
+      }
+     ],
+     "stage": "all_time"
+    },
+    {
+     "suspect": true,
+     "name": "company_volume_alltime",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Computed with the future",
+     "fix": "Recompute it for each row from earlier rows only.",
+     "score": 0.7298,
+     "strength": 0.4597,
+     "missing_pct": 0.0,
+     "unique": 185,
+     "statistics_only": "leak",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Counts complaints that had not been filed yet."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.7298,
+       "message": "AUC 0.730 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "fail",
+       "value": 1.0,
+       "message": "Never changes inside a group and matches the full-table row count (1.00)."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "1 to 519",
+       "rows": 25211,
+       "mean": 0.0528
+      },
+      {
+       "value": "519 to 1,850",
+       "rows": 25060,
+       "mean": 0.0947
+      },
+      {
+       "value": "1,850 to 3,273",
+       "rows": 24861,
+       "mean": 0.0887
+      },
+      {
+       "value": "3,273 to 8,762",
+       "rows": 33298,
+       "mean": 0.1465
+      },
+      {
+       "value": "8,762 to 1.027e+04",
+       "rows": 19526,
+       "mean": 0.1103
+      },
+      {
+       "value": "1.027e+04 to 1.144e+04",
+       "rows": 22044,
+       "mean": 0.2143
+      }
+     ],
+     "stage": "all_time"
+    },
+    {
+     "suspect": true,
+     "name": "company_public_response",
+     "kind": "text",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5729,
+     "strength": 0.1457,
+     "missing_pct": 56.8,
+     "unique": 10,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "The company adds this statement after it has handled the case."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5729,
+       "message": "AUC 0.573 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5557,
+       "message": "AUC 0.556 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "(empty)",
+       "rows": 85175,
+       "mean": 0.0974
+      },
+      {
+       "value": "Company has responded to the consumer and the CFPB and chooses not to provide a public res",
+       "rows": 56520,
+       "mean": 0.1553
+      },
+      {
+       "value": "Company believes it acted appropriately as authorized by contract or law",
+       "rows": 6965,
+       "mean": 0.0658
+      },
+      {
+       "value": "Company believes the complaint provided an opportunity to answer consumer's questions",
+       "rows": 342,
+       "mean": 0.0877
+      },
+      {
+       "value": "Company believes complaint is the result of an isolated error",
+       "rows": 264,
+       "mean": 0.1326
+      },
+      {
+       "value": "Company believes complaint represents an opportunity for improvement to better serve consu",
+       "rows": 255,
+       "mean": 0.1765
+      },
+      {
+       "value": "Company believes the complaint is the result of a misunderstanding",
+       "rows": 217,
+       "mean": 0.0737
+      }
+     ],
+     "stage": "reply"
+    },
+    {
+     "suspect": true,
+     "name": "narrative_words",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5644,
+     "strength": 0.1288,
+     "missing_pct": 51.3,
+     "unique": 1668,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Missing until the text is published, so the gap itself carries later news."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5644,
+       "message": "AUC 0.564 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5038,
+       "message": "AUC 0.504 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "1 to 66",
+       "rows": 12261,
+       "mean": 0.07
+      },
+      {
+       "value": "66 to 103",
+       "rows": 12181,
+       "mean": 0.0771
+      },
+      {
+       "value": "103 to 154",
+       "rows": 12165,
+       "mean": 0.1162
+      },
+      {
+       "value": "154 to 226",
+       "rows": 12184,
+       "mean": 0.148
+      },
+      {
+       "value": "226 to 350",
+       "rows": 12119,
+       "mean": 0.1503
+      },
+      {
+       "value": "350 to 6,087",
+       "rows": 12113,
+       "mean": 0.1556
+      },
+      {
+       "value": "(empty)",
+       "rows": 76977,
+       "mean": 0.1162
+      }
+     ],
+     "stage": "publication"
+    },
+    {
+     "suspect": true,
+     "name": "has_narrative",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5038,
+     "strength": 0.0077,
+     "missing_pct": 0.0,
+     "unique": 2,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "The text appears only after the customer agrees and it is reviewed."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5038,
+       "message": "AUC 0.504 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "False",
+       "rows": 76977,
+       "mean": 0.1162
+      },
+      {
+       "value": "True",
+       "rows": 73023,
+       "mean": 0.1194
+      }
+     ],
+     "stage": "publication"
+    },
+    {
+     "suspect": true,
+     "name": "timely_response",
+     "kind": "category",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5021,
+     "strength": 0.0041,
+     "missing_pct": 0.0,
+     "unique": 2,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Recorded only after the reply deadline has passed."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5021,
+       "message": "AUC 0.502 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Yes",
+       "rows": 148017,
+       "mean": 0.1182
+      },
+      {
+       "value": "No",
+       "rows": 1983,
+       "mean": 0.0852
+      }
+     ],
+     "stage": "reply"
+    },
+    {
+     "suspect": false,
+     "name": "complaint_id",
+     "kind": "number",
+     "verdict": "review",
+     "when": "before",
+     "leak_type": "Identifier",
+     "fix": "Remove it. An ID has no meaning for new rows.",
+     "score": 0.5494,
+     "strength": 0.0987,
+     "missing_pct": 0.0,
+     "unique": 150000,
+     "statistics_only": "review",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Known on arrival, but the numbers only grow with time. It has no real meaning."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5494,
+       "message": "AUC 0.549 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "warn",
+       "value": null,
+       "message": "Almost every value is unique."
+      }
+     ],
+     "profile": [
+      {
+       "value": "2.769e+06 to 3.855e+06",
+       "rows": 25000,
+       "mean": 0.1344
+      },
+      {
+       "value": "3.855e+06 to 6.088e+06",
+       "rows": 25000,
+       "mean": 0.1303
+      },
+      {
+       "value": "6.088e+06 to 8.739e+06",
+       "rows": 25000,
+       "mean": 0.127
+      },
+      {
+       "value": "8.739e+06 to 1.202e+07",
+       "rows": 25000,
+       "mean": 0.0863
+      },
+      {
+       "value": "1.202e+07 to 1.886e+07",
+       "rows": 25000,
+       "mean": 0.1051
+      },
+      {
+       "value": "1.886e+07 to 3.232e+07",
+       "rows": 25000,
+       "mean": 0.1236
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "company_hist_relief_rate",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.7661,
+     "strength": 0.5323,
+     "missing_pct": 0.5,
+     "unique": 46666,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Uses only outcomes that are at least 60 days old."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.7661,
+       "message": "AUC 0.766 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5018,
+       "message": "AUC 0.502 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 0.000229",
+       "rows": 24877,
+       "mean": 0.0045
+      },
+      {
+       "value": "0.000229 to 0.0619",
+       "rows": 24876,
+       "mean": 0.0227
+      },
+      {
+       "value": "0.0619 to 0.108",
+       "rows": 24874,
+       "mean": 0.0952
+      },
+      {
+       "value": "0.108 to 0.157",
+       "rows": 24870,
+       "mean": 0.1175
+      },
+      {
+       "value": "0.157 to 0.228",
+       "rows": 24873,
+       "mean": 0.1776
+      },
+      {
+       "value": "0.228 to 1",
+       "rows": 24875,
+       "mean": 0.2915
+      },
+      {
+       "value": "(empty)",
+       "rows": 755,
+       "mean": 0.0437
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "sub_issue",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.7487,
+     "strength": 0.4974,
+     "missing_pct": 25.8,
+     "unique": 128,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.7487,
+       "message": "AUC 0.749 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5797,
+       "message": "AUC 0.580 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "(empty)",
+       "rows": 38678,
+       "mean": 0.0536
+      },
+      {
+       "value": "Deposits and withdrawals",
+       "rows": 9679,
+       "mean": 0.1268
+      },
+      {
+       "value": "Credit card company isn't resolving a dispute about a purchase on your statement",
+       "rows": 9558,
+       "mean": 0.2808
+      },
+      {
+       "value": "Problem using a debit or ATM card",
+       "rows": 5748,
+       "mean": 0.1926
+      },
+      {
+       "value": "Company closed your account",
+       "rows": 5327,
+       "mean": 0.0704
+      },
+      {
+       "value": "Transaction was not authorized",
+       "rows": 4314,
+       "mean": 0.1813
+      },
+      {
+       "value": "Account status incorrect",
+       "rows": 3367,
+       "mean": 0.0098
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "issue",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.7375,
+     "strength": 0.475,
+     "missing_pct": 0.0,
+     "unique": 49,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.7375,
+       "message": "AUC 0.737 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Managing an account",
+       "rows": 26891,
+       "mean": 0.1486
+      },
+      {
+       "value": "Problem with a purchase shown on your statement",
+       "rows": 13183,
+       "mean": 0.2803
+      },
+      {
+       "value": "Trouble during payment process",
+       "rows": 12519,
+       "mean": 0.0308
+      },
+      {
+       "value": "Other transaction problem",
+       "rows": 8165,
+       "mean": 0.0323
+      },
+      {
+       "value": "Struggling to pay mortgage",
+       "rows": 6715,
+       "mean": 0.0069
+      },
+      {
+       "value": "Getting a credit card",
+       "rows": 6496,
+       "mean": 0.0197
+      },
+      {
+       "value": "Closing an account",
+       "rows": 5976,
+       "mean": 0.1245
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "company_hist_n_365d",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.642,
+     "strength": 0.284,
+     "missing_pct": 0.0,
+     "unique": 13121,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Counts only complaints that are at least 60 days old."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.642,
+       "message": "AUC 0.642 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 501",
+       "rows": 25011,
+       "mean": 0.0553
+      },
+      {
+       "value": "501 to 1,561",
+       "rows": 25005,
+       "mean": 0.0903
+      },
+      {
+       "value": "1,561 to 3,268",
+       "rows": 24990,
+       "mean": 0.1116
+      },
+      {
+       "value": "3,268 to 6,679",
+       "rows": 24998,
+       "mean": 0.1399
+      },
+      {
+       "value": "6,679 to 1.094e+04",
+       "rows": 25002,
+       "mean": 0.1634
+      },
+      {
+       "value": "1.094e+04 to 4.808e+04",
+       "rows": 24994,
+       "mean": 0.1462
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "sub_product",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.639,
+     "strength": 0.2781,
+     "missing_pct": 0.0,
+     "unique": 31,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.639,
+       "message": "AUC 0.639 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "General-purpose credit card or charge card",
+       "rows": 44834,
+       "mean": 0.146
+      },
+      {
+       "value": "Checking account",
+       "rows": 37394,
+       "mean": 0.1543
+      },
+      {
+       "value": "Conventional home mortgage",
+       "rows": 15302,
+       "mean": 0.0293
+      },
+      {
+       "value": "Domestic (US) money transfer",
+       "rows": 9704,
+       "mean": 0.0362
+      },
+      {
+       "value": "Mobile or digital wallet",
+       "rows": 7427,
+       "mean": 0.0776
+      },
+      {
+       "value": "Store credit card",
+       "rows": 6396,
+       "mean": 0.2128
+      },
+      {
+       "value": "FHA mortgage",
+       "rows": 4441,
+       "mean": 0.0214
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "product_group",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.6225,
+     "strength": 0.245,
+     "missing_pct": 0.0,
+     "unique": 4,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.6225,
+       "message": "AUC 0.622 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Credit or prepaid card",
+       "rows": 55851,
+       "mean": 0.1564
+      },
+      {
+       "value": "Checking or savings",
+       "rows": 46012,
+       "mean": 0.1478
+      },
+      {
+       "value": "Mortgage",
+       "rows": 25576,
+       "mean": 0.0283
+      },
+      {
+       "value": "Money transfer or crypto",
+       "rows": 22561,
+       "mean": 0.0623
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "company_complaints_30d",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.6207,
+     "strength": 0.2414,
+     "missing_pct": 0.0,
+     "unique": 2060,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Counts only the 30 days before this complaint."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.6207,
+       "message": "AUC 0.621 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 48",
+       "rows": 25222,
+       "mean": 0.0586
+      },
+      {
+       "value": "48 to 162",
+       "rows": 24900,
+       "mean": 0.0977
+      },
+      {
+       "value": "162 to 394",
+       "rows": 24909,
+       "mean": 0.1318
+      },
+      {
+       "value": "394 to 683",
+       "rows": 24987,
+       "mean": 0.1549
+      },
+      {
+       "value": "683 to 1,148",
+       "rows": 24991,
+       "mean": 0.1609
+      },
+      {
+       "value": "1,148 to 3.385e+04",
+       "rows": 24991,
+       "mean": 0.1032
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "company_hist_untimely_rate",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.569,
+     "strength": 0.138,
+     "missing_pct": 0.5,
+     "unique": 19122,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Uses only outcomes that are at least 60 days old."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.569,
+       "message": "AUC 0.569 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5018,
+       "message": "AUC 0.502 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 5.62e-05",
+       "rows": 74635,
+       "mean": 0.1124
+      },
+      {
+       "value": "5.62e-05 to 0.00077",
+       "rows": 24862,
+       "mean": 0.1419
+      },
+      {
+       "value": "0.00077 to 0.00635",
+       "rows": 24873,
+       "mean": 0.1092
+      },
+      {
+       "value": "0.00635 to 1",
+       "rows": 24875,
+       "mean": 0.1206
+      },
+      {
+       "value": "(empty)",
+       "rows": 755,
+       "mean": 0.0437
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "state",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5475,
+     "strength": 0.0951,
+     "missing_pct": 2.1,
+     "unique": 61,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Taken from the customer's address."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5475,
+       "message": "AUC 0.548 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5031,
+       "message": "AUC 0.503 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "CA",
+       "rows": 20585,
+       "mean": 0.1387
+      },
+      {
+       "value": "FL",
+       "rows": 14122,
+       "mean": 0.117
+      },
+      {
+       "value": "TX",
+       "rows": 13322,
+       "mean": 0.0962
+      },
+      {
+       "value": "NY",
+       "rows": 11014,
+       "mean": 0.1397
+      },
+      {
+       "value": "GA",
+       "rows": 7014,
+       "mean": 0.0885
+      },
+      {
+       "value": "IL",
+       "rows": 6507,
+       "mean": 0.105
+      },
+      {
+       "value": "PA",
+       "rows": 5444,
+       "mean": 0.1185
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "month",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5233,
+     "strength": 0.0465,
+     "missing_pct": 0.0,
+     "unique": 12,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Taken from the filing date."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5233,
+       "message": "AUC 0.523 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "1 to 2",
+       "rows": 30861,
+       "mean": 0.0972
+      },
+      {
+       "value": "2 to 4",
+       "rows": 24804,
+       "mean": 0.1198
+      },
+      {
+       "value": "4 to 6",
+       "rows": 23645,
+       "mean": 0.1221
+      },
+      {
+       "value": "6 to 8",
+       "rows": 25364,
+       "mean": 0.1216
+      },
+      {
+       "value": "8 to 10",
+       "rows": 25721,
+       "mean": 0.1244
+      },
+      {
+       "value": "10 to 12",
+       "rows": 19605,
+       "mean": 0.1289
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "submitted_via",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.518,
+     "strength": 0.0361,
+     "missing_pct": 0.0,
+     "unique": 6,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "The channel is known on arrival."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.518,
+       "message": "AUC 0.518 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Web",
+       "rows": 126269,
+       "mean": 0.114
+      },
+      {
+       "value": "Referral",
+       "rows": 11919,
+       "mean": 0.1558
+      },
+      {
+       "value": "Phone",
+       "rows": 9582,
+       "mean": 0.1242
+      },
+      {
+       "value": "Postal mail",
+       "rows": 2011,
+       "mean": 0.0965
+      },
+      {
+       "value": "Fax",
+       "rows": 213,
+       "mean": 0.1221
+      },
+      {
+       "value": "Email",
+       "rows": 6,
+       "mean": 0.1667
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "day_of_week",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5079,
+     "strength": 0.0157,
+     "missing_pct": 0.0,
+     "unique": 7,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Taken from the filing date."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5079,
+       "message": "AUC 0.508 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "2",
+       "rows": 26694,
+       "mean": 0.117
+      },
+      {
+       "value": "1",
+       "rows": 26534,
+       "mean": 0.1229
+      },
+      {
+       "value": "3",
+       "rows": 25805,
+       "mean": 0.1166
+      },
+      {
+       "value": "4",
+       "rows": 25666,
+       "mean": 0.1111
+      },
+      {
+       "value": "0",
+       "rows": 22984,
+       "mean": 0.1213
+      },
+      {
+       "value": "5",
+       "rows": 13061,
+       "mean": 0.1194
+      },
+      {
+       "value": "6",
+       "rows": 9256,
+       "mean": 0.1161
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "days_to_route",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5043,
+     "strength": 0.0086,
+     "missing_pct": 0.0,
+     "unique": 166,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Filing date to routing date. Both are known at routing."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5043,
+       "message": "AUC 0.504 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 446",
+       "rows": 150000,
+       "mean": 0.1178
+      }
+     ],
+     "stage": "routing"
+    }
+   ],
+   "steps": [
+    {
+     "id": "leaky",
+     "name": "First version",
+     "removed": null,
+     "detail": "Every column goes in. Rows are shuffled before the split.",
+     "auc": 1.0,
+     "auc_low": 1.0,
+     "auc_high": 1.0,
+     "pr_auc": 1.0,
+     "brier": 0.0,
+     "precision_top5": 1.0,
+     "base_rate": 0.1178,
+     "columns": 21,
+     "train_rows": 89986,
+     "test_rows": 60014
+    },
+    {
+     "id": "no_answers",
+     "name": "Late columns removed",
+     "removed": "Answer in the inputs, known too late, identifier",
+     "detail": "The six columns that are written later, or only number the rows, are gone.",
+     "auc": 0.8384,
+     "auc_low": 0.8344,
+     "auc_high": 0.8429,
+     "pr_auc": 0.3868,
+     "brier": 0.0855,
+     "precision_top5": 0.4857,
+     "base_rate": 0.1178,
+     "columns": 15,
+     "train_rows": 89986,
+     "test_rows": 60014
+    },
+    {
+     "id": "no_future",
+     "name": "Look-back averages",
+     "removed": "Computed with the future",
+     "detail": "Company averages now use only earlier, finished complaints.",
+     "auc": 0.8322,
+     "auc_low": 0.8283,
+     "auc_high": 0.8364,
+     "pr_auc": 0.3756,
+     "brier": 0.0864,
+     "precision_top5": 0.4707,
+     "base_rate": 0.1178,
+     "columns": 13,
+     "train_rows": 89986,
+     "test_rows": 60014
+    },
+    {
+     "id": "honest",
+     "name": "Split by time",
+     "removed": "Shuffled split",
+     "detail": "Train on the past, test on 2025 and later, with a 60-day gap and no shared texts.",
+     "auc": 0.8271,
+     "auc_low": 0.8231,
+     "auc_high": 0.8314,
+     "pr_auc": 0.3243,
+     "brier": 0.0783,
+     "precision_top5": 0.4007,
+     "base_rate": 0.1013,
+     "columns": 13,
+     "train_rows": 86412,
+     "test_rows": 60014
+    }
+   ],
+   "production": {
+    "auc": 0.5,
+    "auc_low": 0.4993,
+    "auc_high": 0.5007,
+    "pr_auc": 0.1013,
+    "brier": 0.1013,
+    "precision_top5": 0.0593,
+    "base_rate": 0.1013,
+    "roc": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0009,
+      0.0006
+     ],
+     [
+      0.0028,
+      0.0027
+     ],
+     [
+      0.0053,
+      0.0053
+     ],
+     [
+      0.0085,
+      0.0084
+     ],
+     [
+      0.0121,
+      0.012
+     ],
+     [
+      0.0162,
+      0.0161
+     ],
+     [
+      0.0207,
+      0.0206
+     ],
+     [
+      0.0256,
+      0.0255
+     ],
+     [
+      0.0309,
+      0.0309
+     ],
+     [
+      0.0366,
+      0.0365
+     ],
+     [
+      0.0427,
+      0.0426
+     ],
+     [
+      0.049,
+      0.049
+     ],
+     [
+      0.0557,
+      0.0557
+     ],
+     [
+      0.0627,
+      0.0627
+     ],
+     [
+      0.0701,
+      0.07
+     ],
+     [
+      0.0777,
+      0.0776
+     ],
+     [
+      0.0856,
+      0.0855
+     ],
+     [
+      0.0938,
+      0.0937
+     ],
+     [
+      0.1023,
+      0.1022
+     ],
+     [
+      0.111,
+      0.111
+     ],
+     [
+      0.12,
+      0.12
+     ],
+     [
+      0.1293,
+      0.1293
+     ],
+     [
+      0.1389,
+      0.1388
+     ],
+     [
+      0.1486,
+      0.1486
+     ],
+     [
+      0.1587,
+      0.1586
+     ],
+     [
+      0.1689,
+      0.1689
+     ],
+     [
+      0.1795,
+      0.1794
+     ],
+     [
+      0.1902,
+      0.1902
+     ],
+     [
+      0.2012,
+      0.2011
+     ],
+     [
+      0.2124,
+      0.2124
+     ],
+     [
+      0.2239,
+      0.2238
+     ],
+     [
+      0.2355,
+      0.2355
+     ],
+     [
+      0.2474,
+      0.2473
+     ],
+     [
+      0.2595,
+      0.2595
+     ],
+     [
+      0.2718,
+      0.2718
+     ],
+     [
+      0.2844,
+      0.2843
+     ],
+     [
+      0.2971,
+      0.2971
+     ],
+     [
+      0.3101,
+      0.31
+     ],
+     [
+      0.3232,
+      0.3232
+     ],
+     [
+      0.3366,
+      0.3365
+     ],
+     [
+      0.3501,
+      0.3501
+     ],
+     [
+      0.3639,
+      0.3639
+     ],
+     [
+      0.3779,
+      0.3778
+     ],
+     [
+      0.392,
+      0.392
+     ],
+     [
+      0.4064,
+      0.4063
+     ],
+     [
+      0.4209,
+      0.4209
+     ],
+     [
+      0.4357,
+      0.4356
+     ],
+     [
+      0.4506,
+      0.4505
+     ],
+     [
+      0.4657,
+      0.4657
+     ],
+     [
+      0.481,
+      0.481
+     ],
+     [
+      0.4965,
+      0.4964
+     ],
+     [
+      0.5122,
+      0.5121
+     ],
+     [
+      0.528,
+      0.528
+     ],
+     [
+      0.544,
+      0.544
+     ],
+     [
+      0.5602,
+      0.5602
+     ],
+     [
+      0.5766,
+      0.5766
+     ],
+     [
+      0.5932,
+      0.5932
+     ],
+     [
+      0.6099,
+      0.6099
+     ],
+     [
+      0.6268,
+      0.6268
+     ],
+     [
+      0.6439,
+      0.6439
+     ],
+     [
+      0.6612,
+      0.6612
+     ],
+     [
+      0.6786,
+      0.6786
+     ],
+     [
+      0.6962,
+      0.6962
+     ],
+     [
+      0.714,
+      0.714
+     ],
+     [
+      0.7319,
+      0.7319
+     ],
+     [
+      0.75,
+      0.75
+     ],
+     [
+      0.7683,
+      0.7683
+     ],
+     [
+      0.7867,
+      0.7867
+     ],
+     [
+      0.8053,
+      0.8053
+     ],
+     [
+      0.824,
+      0.824
+     ],
+     [
+      0.843,
+      0.843
+     ],
+     [
+      0.862,
+      0.862
+     ],
+     [
+      0.8813,
+      0.8813
+     ],
+     [
+      0.9007,
+      0.9007
+     ],
+     [
+      0.9202,
+      0.9202
+     ],
+     [
+      0.9399,
+      0.9399
+     ],
+     [
+      0.9598,
+      0.9598
+     ],
+     [
+      0.9798,
+      0.9798
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "roc": {
+    "leaky": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0009,
+      1.0
+     ],
+     [
+      0.0028,
+      1.0
+     ],
+     [
+      0.0053,
+      1.0
+     ],
+     [
+      0.0085,
+      1.0
+     ],
+     [
+      0.0121,
+      1.0
+     ],
+     [
+      0.0162,
+      1.0
+     ],
+     [
+      0.0207,
+      1.0
+     ],
+     [
+      0.0256,
+      1.0
+     ],
+     [
+      0.0309,
+      1.0
+     ],
+     [
+      0.0366,
+      1.0
+     ],
+     [
+      0.0427,
+      1.0
+     ],
+     [
+      0.049,
+      1.0
+     ],
+     [
+      0.0557,
+      1.0
+     ],
+     [
+      0.0627,
+      1.0
+     ],
+     [
+      0.0701,
+      1.0
+     ],
+     [
+      0.0777,
+      1.0
+     ],
+     [
+      0.0856,
+      1.0
+     ],
+     [
+      0.0938,
+      1.0
+     ],
+     [
+      0.1023,
+      1.0
+     ],
+     [
+      0.111,
+      1.0
+     ],
+     [
+      0.12,
+      1.0
+     ],
+     [
+      0.1293,
+      1.0
+     ],
+     [
+      0.1389,
+      1.0
+     ],
+     [
+      0.1486,
+      1.0
+     ],
+     [
+      0.1587,
+      1.0
+     ],
+     [
+      0.1689,
+      1.0
+     ],
+     [
+      0.1795,
+      1.0
+     ],
+     [
+      0.1902,
+      1.0
+     ],
+     [
+      0.2012,
+      1.0
+     ],
+     [
+      0.2124,
+      1.0
+     ],
+     [
+      0.2239,
+      1.0
+     ],
+     [
+      0.2355,
+      1.0
+     ],
+     [
+      0.2474,
+      1.0
+     ],
+     [
+      0.2595,
+      1.0
+     ],
+     [
+      0.2718,
+      1.0
+     ],
+     [
+      0.2844,
+      1.0
+     ],
+     [
+      0.2971,
+      1.0
+     ],
+     [
+      0.3101,
+      1.0
+     ],
+     [
+      0.3232,
+      1.0
+     ],
+     [
+      0.3366,
+      1.0
+     ],
+     [
+      0.3501,
+      1.0
+     ],
+     [
+      0.3639,
+      1.0
+     ],
+     [
+      0.3779,
+      1.0
+     ],
+     [
+      0.392,
+      1.0
+     ],
+     [
+      0.4064,
+      1.0
+     ],
+     [
+      0.4209,
+      1.0
+     ],
+     [
+      0.4357,
+      1.0
+     ],
+     [
+      0.4506,
+      1.0
+     ],
+     [
+      0.4657,
+      1.0
+     ],
+     [
+      0.481,
+      1.0
+     ],
+     [
+      0.4965,
+      1.0
+     ],
+     [
+      0.5122,
+      1.0
+     ],
+     [
+      0.528,
+      1.0
+     ],
+     [
+      0.544,
+      1.0
+     ],
+     [
+      0.5602,
+      1.0
+     ],
+     [
+      0.5766,
+      1.0
+     ],
+     [
+      0.5932,
+      1.0
+     ],
+     [
+      0.6099,
+      1.0
+     ],
+     [
+      0.6268,
+      1.0
+     ],
+     [
+      0.6439,
+      1.0
+     ],
+     [
+      0.6612,
+      1.0
+     ],
+     [
+      0.6786,
+      1.0
+     ],
+     [
+      0.6962,
+      1.0
+     ],
+     [
+      0.714,
+      1.0
+     ],
+     [
+      0.7319,
+      1.0
+     ],
+     [
+      0.75,
+      1.0
+     ],
+     [
+      0.7683,
+      1.0
+     ],
+     [
+      0.7867,
+      1.0
+     ],
+     [
+      0.8053,
+      1.0
+     ],
+     [
+      0.824,
+      1.0
+     ],
+     [
+      0.843,
+      1.0
+     ],
+     [
+      0.862,
+      1.0
+     ],
+     [
+      0.8813,
+      1.0
+     ],
+     [
+      0.9007,
+      1.0
+     ],
+     [
+      0.9202,
+      1.0
+     ],
+     [
+      0.9399,
+      1.0
+     ],
+     [
+      0.9598,
+      1.0
+     ],
+     [
+      0.9798,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "honest": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0003
+     ],
+     [
+      0.0009,
+      0.0107
+     ],
+     [
+      0.0028,
+      0.0262
+     ],
+     [
+      0.0053,
+      0.0471
+     ],
+     [
+      0.0085,
+      0.0721
+     ],
+     [
+      0.0121,
+      0.0968
+     ],
+     [
+      0.0162,
+      0.1199
+     ],
+     [
+      0.0207,
+      0.1398
+     ],
+     [
+      0.0256,
+      0.1644
+     ],
+     [
+      0.0309,
+      0.1876
+     ],
+     [
+      0.0366,
+      0.211
+     ],
+     [
+      0.0427,
+      0.2333
+     ],
+     [
+      0.049,
+      0.2675
+     ],
+     [
+      0.0557,
+      0.2968
+     ],
+     [
+      0.0627,
+      0.3289
+     ],
+     [
+      0.0701,
+      0.3563
+     ],
+     [
+      0.0777,
+      0.3863
+     ],
+     [
+      0.0856,
+      0.4171
+     ],
+     [
+      0.0938,
+      0.4403
+     ],
+     [
+      0.1023,
+      0.4679
+     ],
+     [
+      0.111,
+      0.4941
+     ],
+     [
+      0.12,
+      0.5156
+     ],
+     [
+      0.1293,
+      0.5357
+     ],
+     [
+      0.1389,
+      0.5568
+     ],
+     [
+      0.1486,
+      0.5721
+     ],
+     [
+      0.1587,
+      0.5819
+     ],
+     [
+      0.1689,
+      0.5941
+     ],
+     [
+      0.1795,
+      0.606
+     ],
+     [
+      0.1902,
+      0.6245
+     ],
+     [
+      0.2012,
+      0.6456
+     ],
+     [
+      0.2124,
+      0.6621
+     ],
+     [
+      0.2239,
+      0.6818
+     ],
+     [
+      0.2355,
+      0.6992
+     ],
+     [
+      0.2474,
+      0.7137
+     ],
+     [
+      0.2595,
+      0.7327
+     ],
+     [
+      0.2718,
+      0.7512
+     ],
+     [
+      0.2844,
+      0.7665
+     ],
+     [
+      0.2971,
+      0.7823
+     ],
+     [
+      0.3101,
+      0.798
+     ],
+     [
+      0.3232,
+      0.8129
+     ],
+     [
+      0.3366,
+      0.8279
+     ],
+     [
+      0.3501,
+      0.8396
+     ],
+     [
+      0.3639,
+      0.8547
+     ],
+     [
+      0.3779,
+      0.8636
+     ],
+     [
+      0.392,
+      0.8782
+     ],
+     [
+      0.4064,
+      0.8888
+     ],
+     [
+      0.4209,
+      0.8987
+     ],
+     [
+      0.4357,
+      0.9107
+     ],
+     [
+      0.4506,
+      0.9242
+     ],
+     [
+      0.4657,
+      0.9329
+     ],
+     [
+      0.481,
+      0.9414
+     ],
+     [
+      0.4965,
+      0.9488
+     ],
+     [
+      0.5122,
+      0.9569
+     ],
+     [
+      0.528,
+      0.965
+     ],
+     [
+      0.544,
+      0.9712
+     ],
+     [
+      0.5602,
+      0.9755
+     ],
+     [
+      0.5766,
+      0.9803
+     ],
+     [
+      0.5932,
+      0.9878
+     ],
+     [
+      0.6099,
+      0.9937
+     ],
+     [
+      0.6268,
+      0.9956
+     ],
+     [
+      0.6439,
+      0.9974
+     ],
+     [
+      0.6612,
+      0.9979
+     ],
+     [
+      0.6786,
+      0.9984
+     ],
+     [
+      0.6962,
+      0.9987
+     ],
+     [
+      0.714,
+      0.9988
+     ],
+     [
+      0.7319,
+      0.9993
+     ],
+     [
+      0.75,
+      0.9993
+     ],
+     [
+      0.7683,
+      0.9993
+     ],
+     [
+      0.7867,
+      0.9993
+     ],
+     [
+      0.8053,
+      0.9993
+     ],
+     [
+      0.824,
+      0.9995
+     ],
+     [
+      0.843,
+      0.9995
+     ],
+     [
+      0.862,
+      0.9997
+     ],
+     [
+      0.8813,
+      0.9997
+     ],
+     [
+      0.9007,
+      0.9997
+     ],
+     [
+      0.9202,
+      0.9998
+     ],
+     [
+      0.9399,
+      0.9998
+     ],
+     [
+      0.9598,
+      0.9998
+     ],
+     [
+      0.9798,
+      0.9998
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "importance": {
+    "leaky": [
+     {
+      "column": "company_response",
+      "drop": 0.5045
+     },
+     {
+      "column": "month",
+      "drop": 0.0
+     },
+     {
+      "column": "day_of_week",
+      "drop": 0.0
+     },
+     {
+      "column": "days_to_route",
+      "drop": 0.0
+     },
+     {
+      "column": "company_complaints_30d",
+      "drop": 0.0
+     },
+     {
+      "column": "company_hist_n_365d",
+      "drop": 0.0
+     },
+     {
+      "column": "company_hist_untimely_rate",
+      "drop": 0.0
+     },
+     {
+      "column": "company_hist_relief_rate",
+      "drop": 0.0
+     }
+    ],
+    "honest": [
+     {
+      "column": "company_hist_relief_rate",
+      "drop": 0.2344
+     },
+     {
+      "column": "issue",
+      "drop": 0.0375
+     },
+     {
+      "column": "sub_issue",
+      "drop": 0.0326
+     },
+     {
+      "column": "company_hist_n_365d",
+      "drop": 0.0083
+     },
+     {
+      "column": "company_complaints_30d",
+      "drop": 0.0067
+     },
+     {
+      "column": "product_group",
+      "drop": 0.0064
+     },
+     {
+      "column": "sub_product",
+      "drop": 0.0026
+     },
+     {
+      "column": "month",
+      "drop": 0.0021
+     }
+    ]
+   },
+   "split": {
+    "embargoed": 3541,
+    "shared_templates": 33,
+    "train_end": "2024-11-01",
+    "test_start": "2025-01-01",
+    "train_rows": 86412,
+    "test_rows": 60014,
+    "overlap": {
+     "random": {
+      "rows": 2295,
+      "pct_of_test": 3.82
+     },
+     "time_only": {
+      "rows": 79,
+      "pct_of_test": 0.13
+     },
+     "honest": {
+      "rows": 0,
+      "pct_of_test": 0.0
+     }
+    },
+    "train_rows_later_than_median_test": {
+     "random": 49.7,
+     "honest": 0.0
+    }
+   },
+   "positive_rate": 0.1178
+  },
+  "target_untimely": {
+   "label": "Company replies late",
+   "question": "Will the company miss its reply deadline?",
+   "columns": [
+    {
+     "suspect": true,
+     "name": "timely_response",
+     "kind": "category",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Answer in the inputs",
+     "fix": "Remove it, or prove that it is recorded before the outcome.",
+     "score": 1.0,
+     "strength": 1.0,
+     "missing_pct": 0.0,
+     "unique": 2,
+     "statistics_only": "leak",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Recorded only after the reply deadline has passed."
+      },
+      {
+       "check": "single_power",
+       "status": "fail",
+       "value": 1.0,
+       "message": "AUC 1.000 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "fail",
+       "value": 1.0,
+       "message": "100% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Yes",
+       "rows": 148017,
+       "mean": 0.0
+      },
+      {
+       "value": "No",
+       "rows": 1983,
+       "mean": 1.0
+      }
+     ],
+     "stage": "reply"
+    },
+    {
+     "suspect": true,
+     "name": "company_target_rate_alltime",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Computed with the future",
+     "fix": "Recompute it for each row from earlier rows only.",
+     "score": 0.9316,
+     "strength": 0.8632,
+     "missing_pct": 0.0,
+     "unique": 140,
+     "statistics_only": "leak",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Average outcome per company over every row, including this row and later ones."
+      },
+      {
+       "check": "single_power",
+       "status": "warn",
+       "value": 0.9316,
+       "message": "AUC 0.932 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "warn",
+       "value": 0.1195,
+       "message": "12% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "fail",
+       "value": 1.0,
+       "message": "Never changes inside a group and matches the full-table average outcome (1.00)."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 0.000441",
+       "rows": 79241,
+       "mean": 0.0001
+      },
+      {
+       "value": "0.000441 to 0.00505",
+       "rows": 20893,
+       "mean": 0.0023
+      },
+      {
+       "value": "0.00505 to 0.0134",
+       "rows": 26733,
+       "mean": 0.0104
+      },
+      {
+       "value": "0.0134 to 1",
+       "rows": 23133,
+       "mean": 0.0714
+      }
+     ],
+     "stage": "all_time"
+    },
+    {
+     "suspect": true,
+     "name": "company_volume_alltime",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Computed with the future",
+     "fix": "Recompute it for each row from earlier rows only.",
+     "score": 0.8663,
+     "strength": 0.7326,
+     "missing_pct": 0.0,
+     "unique": 185,
+     "statistics_only": "leak",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Counts complaints that had not been filed yet."
+      },
+      {
+       "check": "single_power",
+       "status": "warn",
+       "value": 0.8663,
+       "message": "AUC 0.866 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "fail",
+       "value": 1.0,
+       "message": "Never changes inside a group and matches the full-table row count (1.00)."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "1 to 519",
+       "rows": 25211,
+       "mean": 0.0471
+      },
+      {
+       "value": "519 to 1,850",
+       "rows": 25060,
+       "mean": 0.0105
+      },
+      {
+       "value": "1,850 to 3,273",
+       "rows": 24861,
+       "mean": 0.0002
+      },
+      {
+       "value": "3,273 to 8,762",
+       "rows": 33298,
+       "mean": 0.0051
+      },
+      {
+       "value": "8,762 to 1.027e+04",
+       "rows": 19526,
+       "mean": 0.0046
+      },
+      {
+       "value": "1.027e+04 to 1.144e+04",
+       "rows": 22044,
+       "mean": 0.012
+      }
+     ],
+     "stage": "all_time"
+    },
+    {
+     "suspect": true,
+     "name": "company_response",
+     "kind": "category",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.6033,
+     "strength": 0.2066,
+     "missing_pct": 0.0,
+     "unique": 4,
+     "statistics_only": "review",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Written when the company closes the complaint. It contains the outcome."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.6033,
+       "message": "AUC 0.603 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "warn",
+       "value": 0.1316,
+       "message": "13% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Closed with explanation",
+       "rows": 119247,
+       "mean": 0.0127
+      },
+      {
+       "value": "Closed with monetary relief",
+       "rows": 17667,
+       "mean": 0.0096
+      },
+      {
+       "value": "Closed with non-monetary relief",
+       "rows": 12825,
+       "mean": 0.0034
+      },
+      {
+       "value": "Untimely response",
+       "rows": 261,
+       "mean": 1.0
+      }
+     ],
+     "stage": "reply"
+    },
+    {
+     "suspect": true,
+     "name": "company_public_response",
+     "kind": "text",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5595,
+     "strength": 0.1189,
+     "missing_pct": 56.8,
+     "unique": 10,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "The company adds this statement after it has handled the case."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5595,
+       "message": "AUC 0.559 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5363,
+       "message": "AUC 0.536 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "(empty)",
+       "rows": 85175,
+       "mean": 0.0149
+      },
+      {
+       "value": "Company has responded to the consumer and the CFPB and chooses not to provide a public res",
+       "rows": 56520,
+       "mean": 0.0099
+      },
+      {
+       "value": "Company believes it acted appropriately as authorized by contract or law",
+       "rows": 6965,
+       "mean": 0.0102
+      },
+      {
+       "value": "Company believes the complaint provided an opportunity to answer consumer's questions",
+       "rows": 342,
+       "mean": 0.0292
+      },
+      {
+       "value": "Company believes complaint is the result of an isolated error",
+       "rows": 264,
+       "mean": 0.0341
+      },
+      {
+       "value": "Company believes complaint represents an opportunity for improvement to better serve consu",
+       "rows": 255,
+       "mean": 0.0353
+      },
+      {
+       "value": "Company believes the complaint is the result of a misunderstanding",
+       "rows": 217,
+       "mean": 0.0783
+      }
+     ],
+     "stage": "reply"
+    },
+    {
+     "suspect": true,
+     "name": "narrative_words",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5117,
+     "strength": 0.0234,
+     "missing_pct": 51.3,
+     "unique": 1668,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "Missing until the text is published, so the gap itself carries later news."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5117,
+       "message": "AUC 0.512 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5083,
+       "message": "AUC 0.508 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "1 to 66",
+       "rows": 12261,
+       "mean": 0.013
+      },
+      {
+       "value": "66 to 103",
+       "rows": 12181,
+       "mean": 0.0094
+      },
+      {
+       "value": "103 to 154",
+       "rows": 12165,
+       "mean": 0.0141
+      },
+      {
+       "value": "154 to 226",
+       "rows": 12184,
+       "mean": 0.0118
+      },
+      {
+       "value": "226 to 350",
+       "rows": 12119,
+       "mean": 0.013
+      },
+      {
+       "value": "350 to 6,087",
+       "rows": 12113,
+       "mean": 0.0153
+      },
+      {
+       "value": "(empty)",
+       "rows": 76977,
+       "mean": 0.0136
+      }
+     ],
+     "stage": "publication"
+    },
+    {
+     "suspect": true,
+     "name": "has_narrative",
+     "kind": "number",
+     "verdict": "leak",
+     "when": "after",
+     "leak_type": "Known too late",
+     "fix": "Remove it. It is still empty when the prediction is made.",
+     "score": 0.5083,
+     "strength": 0.0165,
+     "missing_pct": 0.0,
+     "unique": 2,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "fail",
+       "value": null,
+       "message": "The text appears only after the customer agrees and it is reviewed."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5083,
+       "message": "AUC 0.508 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "False",
+       "rows": 76977,
+       "mean": 0.0136
+      },
+      {
+       "value": "True",
+       "rows": 73023,
+       "mean": 0.0128
+      }
+     ],
+     "stage": "publication"
+    },
+    {
+     "suspect": false,
+     "name": "complaint_id",
+     "kind": "number",
+     "verdict": "review",
+     "when": "before",
+     "leak_type": "Identifier",
+     "fix": "Remove it. An ID has no meaning for new rows.",
+     "score": 0.6336,
+     "strength": 0.2672,
+     "missing_pct": 0.0,
+     "unique": 150000,
+     "statistics_only": "review",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Known on arrival, but the numbers only grow with time. It has no real meaning."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.6336,
+       "message": "AUC 0.634 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "warn",
+       "value": null,
+       "message": "Almost every value is unique."
+      }
+     ],
+     "profile": [
+      {
+       "value": "2.769e+06 to 3.855e+06",
+       "rows": 25000,
+       "mean": 0.0143
+      },
+      {
+       "value": "3.855e+06 to 6.088e+06",
+       "rows": 25000,
+       "mean": 0.0169
+      },
+      {
+       "value": "6.088e+06 to 8.739e+06",
+       "rows": 25000,
+       "mean": 0.0099
+      },
+      {
+       "value": "8.739e+06 to 1.202e+07",
+       "rows": 25000,
+       "mean": 0.0067
+      },
+      {
+       "value": "1.202e+07 to 1.886e+07",
+       "rows": 25000,
+       "mean": 0.0115
+      },
+      {
+       "value": "1.886e+07 to 3.232e+07",
+       "rows": 25000,
+       "mean": 0.02
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "company_hist_untimely_rate",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.9071,
+     "strength": 0.8141,
+     "missing_pct": 0.5,
+     "unique": 19122,
+     "statistics_only": "review",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Uses only outcomes that are at least 60 days old."
+      },
+      {
+       "check": "single_power",
+       "status": "warn",
+       "value": 0.9071,
+       "message": "AUC 0.907 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5381,
+       "message": "AUC 0.538 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 5.62e-05",
+       "rows": 74635,
+       "mean": 0.0018
+      },
+      {
+       "value": "5.62e-05 to 0.00077",
+       "rows": 24862,
+       "mean": 0.0006
+      },
+      {
+       "value": "0.00077 to 0.00635",
+       "rows": 24873,
+       "mean": 0.0077
+      },
+      {
+       "value": "0.00635 to 1",
+       "rows": 24875,
+       "mean": 0.0597
+      },
+      {
+       "value": "(empty)",
+       "rows": 755,
+       "mean": 0.2106
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "company_hist_n_365d",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.8316,
+     "strength": 0.6631,
+     "missing_pct": 0.0,
+     "unique": 13121,
+     "statistics_only": "review",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Counts only complaints that are at least 60 days old."
+      },
+      {
+       "check": "single_power",
+       "status": "warn",
+       "value": 0.8316,
+       "message": "AUC 0.832 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 501",
+       "rows": 25011,
+       "mean": 0.0448
+      },
+      {
+       "value": "501 to 1,561",
+       "rows": 25005,
+       "mean": 0.0077
+      },
+      {
+       "value": "1,561 to 3,268",
+       "rows": 24990,
+       "mean": 0.0018
+      },
+      {
+       "value": "3,268 to 6,679",
+       "rows": 24998,
+       "mean": 0.0082
+      },
+      {
+       "value": "6,679 to 1.094e+04",
+       "rows": 25002,
+       "mean": 0.0109
+      },
+      {
+       "value": "1.094e+04 to 4.808e+04",
+       "rows": 24994,
+       "mean": 0.0059
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "company_hist_relief_rate",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.7889,
+     "strength": 0.5778,
+     "missing_pct": 0.5,
+     "unique": 46666,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Uses only outcomes that are at least 60 days old."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.7889,
+       "message": "AUC 0.789 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5381,
+       "message": "AUC 0.538 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 0.000229",
+       "rows": 24877,
+       "mean": 0.0326
+      },
+      {
+       "value": "0.000229 to 0.0619",
+       "rows": 24876,
+       "mean": 0.018
+      },
+      {
+       "value": "0.0619 to 0.108",
+       "rows": 24874,
+       "mean": 0.0028
+      },
+      {
+       "value": "0.108 to 0.157",
+       "rows": 24870,
+       "mean": 0.004
+      },
+      {
+       "value": "0.157 to 0.228",
+       "rows": 24873,
+       "mean": 0.0036
+      },
+      {
+       "value": "0.228 to 1",
+       "rows": 24875,
+       "mean": 0.0123
+      },
+      {
+       "value": "(empty)",
+       "rows": 755,
+       "mean": 0.2106
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "company_complaints_30d",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.766,
+     "strength": 0.532,
+     "missing_pct": 0.0,
+     "unique": 2060,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Counts only the 30 days before this complaint."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.766,
+       "message": "AUC 0.766 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 48",
+       "rows": 25222,
+       "mean": 0.0406
+      },
+      {
+       "value": "48 to 162",
+       "rows": 24900,
+       "mean": 0.0113
+      },
+      {
+       "value": "162 to 394",
+       "rows": 24909,
+       "mean": 0.0065
+      },
+      {
+       "value": "394 to 683",
+       "rows": 24987,
+       "mean": 0.0065
+      },
+      {
+       "value": "683 to 1,148",
+       "rows": 24991,
+       "mean": 0.0091
+      },
+      {
+       "value": "1,148 to 3.385e+04",
+       "rows": 24991,
+       "mean": 0.005
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "sub_product",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.6612,
+     "strength": 0.3224,
+     "missing_pct": 0.0,
+     "unique": 31,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.6612,
+       "message": "AUC 0.661 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "General-purpose credit card or charge card",
+       "rows": 44834,
+       "mean": 0.0068
+      },
+      {
+       "value": "Checking account",
+       "rows": 37394,
+       "mean": 0.0094
+      },
+      {
+       "value": "Conventional home mortgage",
+       "rows": 15302,
+       "mean": 0.0192
+      },
+      {
+       "value": "Domestic (US) money transfer",
+       "rows": 9704,
+       "mean": 0.0078
+      },
+      {
+       "value": "Mobile or digital wallet",
+       "rows": 7427,
+       "mean": 0.016
+      },
+      {
+       "value": "Store credit card",
+       "rows": 6396,
+       "mean": 0.0094
+      },
+      {
+       "value": "FHA mortgage",
+       "rows": 4441,
+       "mean": 0.0182
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "issue",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.6578,
+     "strength": 0.3157,
+     "missing_pct": 0.0,
+     "unique": 49,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.6578,
+       "message": "AUC 0.658 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Managing an account",
+       "rows": 26891,
+       "mean": 0.0096
+      },
+      {
+       "value": "Problem with a purchase shown on your statement",
+       "rows": 13183,
+       "mean": 0.009
+      },
+      {
+       "value": "Trouble during payment process",
+       "rows": 12519,
+       "mean": 0.0184
+      },
+      {
+       "value": "Other transaction problem",
+       "rows": 8165,
+       "mean": 0.0093
+      },
+      {
+       "value": "Struggling to pay mortgage",
+       "rows": 6715,
+       "mean": 0.0146
+      },
+      {
+       "value": "Getting a credit card",
+       "rows": 6496,
+       "mean": 0.0072
+      },
+      {
+       "value": "Closing an account",
+       "rows": 5976,
+       "mean": 0.0112
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "sub_issue",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.651,
+     "strength": 0.302,
+     "missing_pct": 25.8,
+     "unique": 128,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.651,
+       "message": "AUC 0.651 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5449,
+       "message": "AUC 0.545 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "(empty)",
+       "rows": 38678,
+       "mean": 0.0178
+      },
+      {
+       "value": "Deposits and withdrawals",
+       "rows": 9679,
+       "mean": 0.009
+      },
+      {
+       "value": "Credit card company isn't resolving a dispute about a purchase on your statement",
+       "rows": 9558,
+       "mean": 0.0082
+      },
+      {
+       "value": "Problem using a debit or ATM card",
+       "rows": 5748,
+       "mean": 0.0085
+      },
+      {
+       "value": "Company closed your account",
+       "rows": 5327,
+       "mean": 0.0083
+      },
+      {
+       "value": "Transaction was not authorized",
+       "rows": 4314,
+       "mean": 0.0121
+      },
+      {
+       "value": "Account status incorrect",
+       "rows": 3367,
+       "mean": 0.0021
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "product_group",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5772,
+     "strength": 0.1544,
+     "missing_pct": 0.0,
+     "unique": 4,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Chosen by the customer on the form."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5772,
+       "message": "AUC 0.577 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Credit or prepaid card",
+       "rows": 55851,
+       "mean": 0.0109
+      },
+      {
+       "value": "Checking or savings",
+       "rows": 46012,
+       "mean": 0.01
+      },
+      {
+       "value": "Mortgage",
+       "rows": 25576,
+       "mean": 0.02
+      },
+      {
+       "value": "Money transfer or crypto",
+       "rows": 22561,
+       "mean": 0.0179
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "month",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5439,
+     "strength": 0.0879,
+     "missing_pct": 0.0,
+     "unique": 12,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Taken from the filing date."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5439,
+       "message": "AUC 0.544 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "1 to 2",
+       "rows": 30861,
+       "mean": 0.0089
+      },
+      {
+       "value": "2 to 4",
+       "rows": 24804,
+       "mean": 0.013
+      },
+      {
+       "value": "4 to 6",
+       "rows": 23645,
+       "mean": 0.0159
+      },
+      {
+       "value": "6 to 8",
+       "rows": 25364,
+       "mean": 0.0143
+      },
+      {
+       "value": "8 to 10",
+       "rows": 25721,
+       "mean": 0.0143
+      },
+      {
+       "value": "10 to 12",
+       "rows": 19605,
+       "mean": 0.0141
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "days_to_route",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5376,
+     "strength": 0.0751,
+     "missing_pct": 0.0,
+     "unique": 166,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Filing date to routing date. Both are known at routing."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5376,
+       "message": "AUC 0.538 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "0 to 446",
+       "rows": 150000,
+       "mean": 0.0132
+      }
+     ],
+     "stage": "routing"
+    },
+    {
+     "suspect": false,
+     "name": "state",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5292,
+     "strength": 0.0584,
+     "missing_pct": 2.1,
+     "unique": 61,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Taken from the customer's address."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5292,
+       "message": "AUC 0.529 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5064,
+       "message": "AUC 0.506 from empty or filled alone."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "CA",
+       "rows": 20585,
+       "mean": 0.0139
+      },
+      {
+       "value": "FL",
+       "rows": 14122,
+       "mean": 0.0137
+      },
+      {
+       "value": "TX",
+       "rows": 13322,
+       "mean": 0.0112
+      },
+      {
+       "value": "NY",
+       "rows": 11014,
+       "mean": 0.0104
+      },
+      {
+       "value": "GA",
+       "rows": 7014,
+       "mean": 0.0154
+      },
+      {
+       "value": "IL",
+       "rows": 6507,
+       "mean": 0.0111
+      },
+      {
+       "value": "PA",
+       "rows": 5444,
+       "mean": 0.0127
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "submitted_via",
+     "kind": "category",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5117,
+     "strength": 0.0234,
+     "missing_pct": 0.0,
+     "unique": 6,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "The channel is known on arrival."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5117,
+       "message": "AUC 0.512 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "Web",
+       "rows": 126269,
+       "mean": 0.0131
+      },
+      {
+       "value": "Referral",
+       "rows": 11919,
+       "mean": 0.0114
+      },
+      {
+       "value": "Phone",
+       "rows": 9582,
+       "mean": 0.0169
+      },
+      {
+       "value": "Postal mail",
+       "rows": 2011,
+       "mean": 0.0144
+      },
+      {
+       "value": "Fax",
+       "rows": 213,
+       "mean": 0.0235
+      },
+      {
+       "value": "Email",
+       "rows": 6,
+       "mean": 0.0
+      }
+     ],
+     "stage": "filing"
+    },
+    {
+     "suspect": false,
+     "name": "day_of_week",
+     "kind": "number",
+     "verdict": "clean",
+     "when": "before",
+     "leak_type": null,
+     "fix": null,
+     "score": 0.5024,
+     "strength": 0.0049,
+     "missing_pct": 0.0,
+     "unique": 7,
+     "statistics_only": "clean",
+     "findings": [
+      {
+       "check": "availability",
+       "status": "pass",
+       "value": null,
+       "message": "Taken from the filing date."
+      },
+      {
+       "check": "single_power",
+       "status": "pass",
+       "value": 0.5024,
+       "message": "AUC 0.502 with this column alone."
+      },
+      {
+       "check": "pure_values",
+       "status": "pass",
+       "value": 0.0,
+       "message": "0% of the less common outcomes sit in values that always mean one outcome."
+      },
+      {
+       "check": "missing_signal",
+       "status": "pass",
+       "value": 0.5,
+       "message": "No empty cells."
+      },
+      {
+       "check": "frozen_average",
+       "status": "pass",
+       "value": 0.0,
+       "message": "Does not follow a full-table group statistic."
+      },
+      {
+       "check": "dated_later",
+       "status": "none",
+       "value": null,
+       "message": "Needs a date in this column and a time column."
+      },
+      {
+       "check": "id_like",
+       "status": "pass",
+       "value": null,
+       "message": "Not an identifier."
+      }
+     ],
+     "profile": [
+      {
+       "value": "2",
+       "rows": 26694,
+       "mean": 0.0146
+      },
+      {
+       "value": "1",
+       "rows": 26534,
+       "mean": 0.0121
+      },
+      {
+       "value": "3",
+       "rows": 25805,
+       "mean": 0.013
+      },
+      {
+       "value": "4",
+       "rows": 25666,
+       "mean": 0.0133
+      },
+      {
+       "value": "0",
+       "rows": 22984,
+       "mean": 0.013
+      },
+      {
+       "value": "5",
+       "rows": 13061,
+       "mean": 0.0133
+      },
+      {
+       "value": "6",
+       "rows": 9256,
+       "mean": 0.013
+      }
+     ],
+     "stage": "filing"
+    }
+   ],
+   "steps": [
+    {
+     "id": "leaky",
+     "name": "First version",
+     "removed": null,
+     "detail": "Every column goes in. Rows are shuffled before the split.",
+     "auc": 1.0,
+     "auc_low": 1.0,
+     "auc_high": 1.0,
+     "pr_auc": 1.0,
+     "brier": 0.0,
+     "precision_top5": 0.2643,
+     "base_rate": 0.0132,
+     "columns": 21,
+     "train_rows": 89986,
+     "test_rows": 60014
+    },
+    {
+     "id": "no_answers",
+     "name": "Late columns removed",
+     "removed": "Answer in the inputs, known too late, identifier",
+     "detail": "The six columns that are written later, or only number the rows, are gone.",
+     "auc": 0.9651,
+     "auc_low": 0.9604,
+     "auc_high": 0.97,
+     "pr_auc": 0.5236,
+     "brier": 0.0087,
+     "precision_top5": 0.2063,
+     "base_rate": 0.0132,
+     "columns": 15,
+     "train_rows": 89986,
+     "test_rows": 60014
+    },
+    {
+     "id": "no_future",
+     "name": "Look-back averages",
+     "removed": "Computed with the future",
+     "detail": "Company averages now use only earlier, finished complaints.",
+     "auc": 0.952,
+     "auc_low": 0.9467,
+     "auc_high": 0.9578,
+     "pr_auc": 0.3744,
+     "brier": 0.01,
+     "precision_top5": 0.1863,
+     "base_rate": 0.0132,
+     "columns": 13,
+     "train_rows": 89986,
+     "test_rows": 60014
+    },
+    {
+     "id": "honest",
+     "name": "Split by time",
+     "removed": "Shuffled split",
+     "detail": "Train on the past, test on 2025 and later, with a 60-day gap and no shared texts.",
+     "auc": 0.9007,
+     "auc_low": 0.893,
+     "auc_high": 0.9102,
+     "pr_auc": 0.2381,
+     "brier": 0.0116,
+     "precision_top5": 0.151,
+     "base_rate": 0.0136,
+     "columns": 13,
+     "train_rows": 86412,
+     "test_rows": 60014
+    }
+   ],
+   "production": {
+    "auc": 0.5155,
+    "auc_low": 0.5089,
+    "auc_high": 0.5221,
+    "pr_auc": 0.0158,
+    "brier": 0.0136,
+    "precision_top5": 0.013,
+    "base_rate": 0.0136,
+    "roc": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0009,
+      0.0065
+     ],
+     [
+      0.0028,
+      0.0149
+     ],
+     [
+      0.0053,
+      0.0264
+     ],
+     [
+      0.0085,
+      0.0394
+     ],
+     [
+      0.0121,
+      0.0429
+     ],
+     [
+      0.0162,
+      0.0469
+     ],
+     [
+      0.0207,
+      0.0513
+     ],
+     [
+      0.0256,
+      0.0561
+     ],
+     [
+      0.0309,
+      0.0612
+     ],
+     [
+      0.0366,
+      0.0667
+     ],
+     [
+      0.0427,
+      0.0726
+     ],
+     [
+      0.049,
+      0.0787
+     ],
+     [
+      0.0557,
+      0.0852
+     ],
+     [
+      0.0627,
+      0.092
+     ],
+     [
+      0.0701,
+      0.0991
+     ],
+     [
+      0.0777,
+      0.1065
+     ],
+     [
+      0.0856,
+      0.1142
+     ],
+     [
+      0.0938,
+      0.1221
+     ],
+     [
+      0.1023,
+      0.1303
+     ],
+     [
+      0.111,
+      0.1388
+     ],
+     [
+      0.12,
+      0.1475
+     ],
+     [
+      0.1293,
+      0.1565
+     ],
+     [
+      0.1389,
+      0.1657
+     ],
+     [
+      0.1486,
+      0.1752
+     ],
+     [
+      0.1587,
+      0.1849
+     ],
+     [
+      0.1689,
+      0.1949
+     ],
+     [
+      0.1795,
+      0.2051
+     ],
+     [
+      0.1902,
+      0.2155
+     ],
+     [
+      0.2012,
+      0.2262
+     ],
+     [
+      0.2124,
+      0.237
+     ],
+     [
+      0.2239,
+      0.2481
+     ],
+     [
+      0.2355,
+      0.2594
+     ],
+     [
+      0.2474,
+      0.2709
+     ],
+     [
+      0.2595,
+      0.2826
+     ],
+     [
+      0.2718,
+      0.2946
+     ],
+     [
+      0.2844,
+      0.3067
+     ],
+     [
+      0.2971,
+      0.3191
+     ],
+     [
+      0.3101,
+      0.3316
+     ],
+     [
+      0.3232,
+      0.3444
+     ],
+     [
+      0.3366,
+      0.3573
+     ],
+     [
+      0.3501,
+      0.3704
+     ],
+     [
+      0.3639,
+      0.3838
+     ],
+     [
+      0.3779,
+      0.3973
+     ],
+     [
+      0.392,
+      0.411
+     ],
+     [
+      0.4064,
+      0.4249
+     ],
+     [
+      0.4209,
+      0.439
+     ],
+     [
+      0.4357,
+      0.4533
+     ],
+     [
+      0.4506,
+      0.4678
+     ],
+     [
+      0.4657,
+      0.4824
+     ],
+     [
+      0.481,
+      0.4972
+     ],
+     [
+      0.4965,
+      0.5122
+     ],
+     [
+      0.5122,
+      0.5274
+     ],
+     [
+      0.528,
+      0.5427
+     ],
+     [
+      0.544,
+      0.5583
+     ],
+     [
+      0.5602,
+      0.574
+     ],
+     [
+      0.5766,
+      0.5899
+     ],
+     [
+      0.5932,
+      0.6059
+     ],
+     [
+      0.6099,
+      0.6221
+     ],
+     [
+      0.6268,
+      0.6385
+     ],
+     [
+      0.6439,
+      0.6551
+     ],
+     [
+      0.6612,
+      0.6718
+     ],
+     [
+      0.6786,
+      0.6887
+     ],
+     [
+      0.6962,
+      0.7057
+     ],
+     [
+      0.714,
+      0.7229
+     ],
+     [
+      0.7319,
+      0.7403
+     ],
+     [
+      0.75,
+      0.7578
+     ],
+     [
+      0.7683,
+      0.7755
+     ],
+     [
+      0.7867,
+      0.7934
+     ],
+     [
+      0.8053,
+      0.8114
+     ],
+     [
+      0.824,
+      0.8295
+     ],
+     [
+      0.843,
+      0.8479
+     ],
+     [
+      0.862,
+      0.8664
+     ],
+     [
+      0.8813,
+      0.885
+     ],
+     [
+      0.9007,
+      0.9038
+     ],
+     [
+      0.9202,
+      0.9227
+     ],
+     [
+      0.9399,
+      0.9418
+     ],
+     [
+      0.9598,
+      0.9611
+     ],
+     [
+      0.9798,
+      0.9805
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "roc": {
+    "leaky": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0009,
+      1.0
+     ],
+     [
+      0.0028,
+      1.0
+     ],
+     [
+      0.0053,
+      1.0
+     ],
+     [
+      0.0085,
+      1.0
+     ],
+     [
+      0.0121,
+      1.0
+     ],
+     [
+      0.0162,
+      1.0
+     ],
+     [
+      0.0207,
+      1.0
+     ],
+     [
+      0.0256,
+      1.0
+     ],
+     [
+      0.0309,
+      1.0
+     ],
+     [
+      0.0366,
+      1.0
+     ],
+     [
+      0.0427,
+      1.0
+     ],
+     [
+      0.049,
+      1.0
+     ],
+     [
+      0.0557,
+      1.0
+     ],
+     [
+      0.0627,
+      1.0
+     ],
+     [
+      0.0701,
+      1.0
+     ],
+     [
+      0.0777,
+      1.0
+     ],
+     [
+      0.0856,
+      1.0
+     ],
+     [
+      0.0938,
+      1.0
+     ],
+     [
+      0.1023,
+      1.0
+     ],
+     [
+      0.111,
+      1.0
+     ],
+     [
+      0.12,
+      1.0
+     ],
+     [
+      0.1293,
+      1.0
+     ],
+     [
+      0.1389,
+      1.0
+     ],
+     [
+      0.1486,
+      1.0
+     ],
+     [
+      0.1587,
+      1.0
+     ],
+     [
+      0.1689,
+      1.0
+     ],
+     [
+      0.1795,
+      1.0
+     ],
+     [
+      0.1902,
+      1.0
+     ],
+     [
+      0.2012,
+      1.0
+     ],
+     [
+      0.2124,
+      1.0
+     ],
+     [
+      0.2239,
+      1.0
+     ],
+     [
+      0.2355,
+      1.0
+     ],
+     [
+      0.2474,
+      1.0
+     ],
+     [
+      0.2595,
+      1.0
+     ],
+     [
+      0.2718,
+      1.0
+     ],
+     [
+      0.2844,
+      1.0
+     ],
+     [
+      0.2971,
+      1.0
+     ],
+     [
+      0.3101,
+      1.0
+     ],
+     [
+      0.3232,
+      1.0
+     ],
+     [
+      0.3366,
+      1.0
+     ],
+     [
+      0.3501,
+      1.0
+     ],
+     [
+      0.3639,
+      1.0
+     ],
+     [
+      0.3779,
+      1.0
+     ],
+     [
+      0.392,
+      1.0
+     ],
+     [
+      0.4064,
+      1.0
+     ],
+     [
+      0.4209,
+      1.0
+     ],
+     [
+      0.4357,
+      1.0
+     ],
+     [
+      0.4506,
+      1.0
+     ],
+     [
+      0.4657,
+      1.0
+     ],
+     [
+      0.481,
+      1.0
+     ],
+     [
+      0.4965,
+      1.0
+     ],
+     [
+      0.5122,
+      1.0
+     ],
+     [
+      0.528,
+      1.0
+     ],
+     [
+      0.544,
+      1.0
+     ],
+     [
+      0.5602,
+      1.0
+     ],
+     [
+      0.5766,
+      1.0
+     ],
+     [
+      0.5932,
+      1.0
+     ],
+     [
+      0.6099,
+      1.0
+     ],
+     [
+      0.6268,
+      1.0
+     ],
+     [
+      0.6439,
+      1.0
+     ],
+     [
+      0.6612,
+      1.0
+     ],
+     [
+      0.6786,
+      1.0
+     ],
+     [
+      0.6962,
+      1.0
+     ],
+     [
+      0.714,
+      1.0
+     ],
+     [
+      0.7319,
+      1.0
+     ],
+     [
+      0.75,
+      1.0
+     ],
+     [
+      0.7683,
+      1.0
+     ],
+     [
+      0.7867,
+      1.0
+     ],
+     [
+      0.8053,
+      1.0
+     ],
+     [
+      0.824,
+      1.0
+     ],
+     [
+      0.843,
+      1.0
+     ],
+     [
+      0.862,
+      1.0
+     ],
+     [
+      0.8813,
+      1.0
+     ],
+     [
+      0.9007,
+      1.0
+     ],
+     [
+      0.9202,
+      1.0
+     ],
+     [
+      0.9399,
+      1.0
+     ],
+     [
+      0.9598,
+      1.0
+     ],
+     [
+      0.9798,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "honest": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0009,
+      0.0758
+     ],
+     [
+      0.0028,
+      0.1883
+     ],
+     [
+      0.0053,
+      0.2822
+     ],
+     [
+      0.0085,
+      0.3325
+     ],
+     [
+      0.0121,
+      0.379
+     ],
+     [
+      0.0162,
+      0.4046
+     ],
+     [
+      0.0207,
+      0.4291
+     ],
+     [
+      0.0256,
+      0.4572
+     ],
+     [
+      0.0309,
+      0.478
+     ],
+     [
+      0.0366,
+      0.511
+     ],
+     [
+      0.0427,
+      0.5501
+     ],
+     [
+      0.049,
+      0.5746
+     ],
+     [
+      0.0557,
+      0.6002
+     ],
+     [
+      0.0627,
+      0.6125
+     ],
+     [
+      0.0701,
+      0.6186
+     ],
+     [
+      0.0777,
+      0.6198
+     ],
+     [
+      0.0856,
+      0.6345
+     ],
+     [
+      0.0938,
+      0.6553
+     ],
+     [
+      0.1023,
+      0.676
+     ],
+     [
+      0.111,
+      0.6822
+     ],
+     [
+      0.12,
+      0.6895
+     ],
+     [
+      0.1293,
+      0.6956
+     ],
+     [
+      0.1389,
+      0.7139
+     ],
+     [
+      0.1486,
+      0.7237
+     ],
+     [
+      0.1587,
+      0.7433
+     ],
+     [
+      0.1689,
+      0.7518
+     ],
+     [
+      0.1795,
+      0.7689
+     ],
+     [
+      0.1902,
+      0.7885
+     ],
+     [
+      0.2012,
+      0.8007
+     ],
+     [
+      0.2124,
+      0.8191
+     ],
+     [
+      0.2239,
+      0.8301
+     ],
+     [
+      0.2355,
+      0.8447
+     ],
+     [
+      0.2474,
+      0.8545
+     ],
+     [
+      0.2595,
+      0.868
+     ],
+     [
+      0.2718,
+      0.8765
+     ],
+     [
+      0.2844,
+      0.8961
+     ],
+     [
+      0.2971,
+      0.9046
+     ],
+     [
+      0.3101,
+      0.9144
+     ],
+     [
+      0.3232,
+      0.9218
+     ],
+     [
+      0.3366,
+      0.9303
+     ],
+     [
+      0.3501,
+      0.9438
+     ],
+     [
+      0.3639,
+      0.953
+     ],
+     [
+      0.3779,
+      0.9645
+     ],
+     [
+      0.392,
+      0.9658
+     ],
+     [
+      0.4064,
+      0.9658
+     ],
+     [
+      0.4209,
+      0.9731
+     ],
+     [
+      0.4357,
+      0.9743
+     ],
+     [
+      0.4506,
+      0.9743
+     ],
+     [
+      0.4657,
+      0.9756
+     ],
+     [
+      0.481,
+      0.9792
+     ],
+     [
+      0.4965,
+      0.9817
+     ],
+     [
+      0.5122,
+      0.9817
+     ],
+     [
+      0.528,
+      0.9829
+     ],
+     [
+      0.544,
+      0.9841
+     ],
+     [
+      0.5602,
+      0.9841
+     ],
+     [
+      0.5766,
+      0.9853
+     ],
+     [
+      0.5932,
+      0.9878
+     ],
+     [
+      0.6099,
+      0.989
+     ],
+     [
+      0.6268,
+      0.9914
+     ],
+     [
+      0.6439,
+      0.9914
+     ],
+     [
+      0.6612,
+      0.9914
+     ],
+     [
+      0.6786,
+      0.9951
+     ],
+     [
+      0.6962,
+      0.9963
+     ],
+     [
+      0.714,
+      0.9988
+     ],
+     [
+      0.7319,
+      0.9988
+     ],
+     [
+      0.75,
+      1.0
+     ],
+     [
+      0.7683,
+      1.0
+     ],
+     [
+      0.7867,
+      1.0
+     ],
+     [
+      0.8053,
+      1.0
+     ],
+     [
+      0.824,
+      1.0
+     ],
+     [
+      0.843,
+      1.0
+     ],
+     [
+      0.862,
+      1.0
+     ],
+     [
+      0.8813,
+      1.0
+     ],
+     [
+      0.9007,
+      1.0
+     ],
+     [
+      0.9202,
+      1.0
+     ],
+     [
+      0.9399,
+      1.0
+     ],
+     [
+      0.9598,
+      1.0
+     ],
+     [
+      0.9798,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "importance": {
+    "leaky": [
+     {
+      "column": "timely_response",
+      "drop": 0.4881
+     },
+     {
+      "column": "month",
+      "drop": 0.0
+     },
+     {
+      "column": "day_of_week",
+      "drop": 0.0
+     },
+     {
+      "column": "days_to_route",
+      "drop": 0.0
+     },
+     {
+      "column": "company_complaints_30d",
+      "drop": 0.0
+     },
+     {
+      "column": "company_hist_n_365d",
+      "drop": 0.0
+     },
+     {
+      "column": "company_hist_untimely_rate",
+      "drop": 0.0
+     },
+     {
+      "column": "company_hist_relief_rate",
+      "drop": 0.0
+     }
+    ],
+    "honest": [
+     {
+      "column": "company_hist_untimely_rate",
+      "drop": 0.2246
+     },
+     {
+      "column": "company_hist_n_365d",
+      "drop": 0.0429
+     },
+     {
+      "column": "company_complaints_30d",
+      "drop": 0.03
+     },
+     {
+      "column": "issue",
+      "drop": 0.0032
+     },
+     {
+      "column": "state",
+      "drop": 0.0024
+     },
+     {
+      "column": "submitted_via",
+      "drop": 0.0002
+     },
+     {
+      "column": "days_to_route",
+      "drop": 0.0001
+     },
+     {
+      "column": "month",
+      "drop": 0.0
+     }
+    ]
+   },
+   "split": {
+    "embargoed": 3541,
+    "shared_templates": 33,
+    "train_end": "2024-11-01",
+    "test_start": "2025-01-01",
+    "train_rows": 86412,
+    "test_rows": 60014,
+    "overlap": {
+     "random": {
+      "rows": 2216,
+      "pct_of_test": 3.69
+     },
+     "time_only": {
+      "rows": 79,
+      "pct_of_test": 0.13
+     },
+     "honest": {
+      "rows": 0,
+      "pct_of_test": 0.0
+     }
+    },
+    "train_rows_later_than_median_test": {
+     "random": 50.0,
+     "honest": 0.0
+    }
+   },
+   "positive_rate": 0.0132
+  }
+ }
+}
