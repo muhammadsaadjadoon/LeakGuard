@@ -1,0 +1,13 @@
+# Security
+
+LeakGuard is built to run on your own computer.
+
+- Passwords are stored as salted scrypt hashes. Login cookies are HttpOnly, and only their hash is stored.
+- Every audit, file and download is checked against the signed-in user.
+- Requests that change something need a header that other websites cannot send.
+- After eight wrong passwords for one email, sign-in pauses for five minutes.
+- Uploaded files stay in `backend/storage` and are deleted with their last audit.
+
+Before you put it on the internet: serve it over HTTPS, set `LEAKGUARD_SECURE_COOKIE=1`, add rate limits for guest accounts and uploads at your proxy, and back up the storage folder. There is no email check and no password reset.
+
+To report a problem, write to the author through his [portfolio](https://muhammadsaadjadoon.netlify.app).
