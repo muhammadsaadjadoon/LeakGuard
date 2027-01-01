@@ -19,11 +19,7 @@
 
 **[Overview](#overview) · [Product Tour](#product-tour) · [How It Works](#how-it-works) · [Case Study](#case-study) · [Quick Start](#quick-start) · [Tests](#tests)**
 
-<a href="docs/screenshots/readme-home.png">
-  <img src="docs/screenshots/readme-home.png" alt="LeakGuard home screen with audit summary and recent audits" width="100%">
-</a>
-
-<p><sub><strong>LeakGuard home:</strong> audits, columns checked, leaks found and the average trust score in one place.</sub></p>
+<img src="docs/screenshots/readme-feature.png" alt="LeakGuard: catch your model cheating" width="100%">
 
 </div>
 
